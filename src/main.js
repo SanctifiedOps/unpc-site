@@ -55,30 +55,45 @@ const initSurprise = () => {
   const displayEl = document.getElementById("surprise-display");
   if (!btn || !linkEl || !displayEl) return;
 
-  const videoPool = [
-    // Viral, meme, funny, and globally popular clips (aiming for broad availability)
-    "dQw4w9WgXcQ", "kJQP7kiw5Fk", "9bZkp7q19f0", "JGwWNGJdvx8", "ktvTqknDobU",
-    "YQHsXMglC9A", "hTWKbfoikeg", "eVTXPUF4Oz4", "fJ9rUzIMcZQ", "RgKAFK5djSk",
-    "OPf0YbXqDm0", "2Vv-BfVoq4g", "dvgZkm1xWPE", "SlPhMPnQ58k", "09R8_2nJtjg",
-    "e-ORhEE9VVg", "4fndeDfaWCg", "ZbZSe6N_BXs", "5NV6Rdv1a3I", "sOnqjkJTMaA",
-    "MYSVMgRr6pw", "HIcSWuKMwOw", "QJO3ROT-A4E", "kPBzTxZQG5Q", "vbLJLhIuC7Y",
-    "XpqqjU7u5Yc", "ScNNfyq3d_w", "NF-kLy44Hls", "pXRviuL6vMY", "fLexgOxsZu0",
-    "hY7m5jjJ9mM", "CevxZvSJLk8", "0KSOMA3QBU0", "60ItHLz5WEA", "A9tFA2SdpTQ",
-    "tAGnKpE4NCI", "iKzRIweSBLA", "6Ejga4kJUts", "wTcNtgA6gHs", "PR_qGdlAxkY",
-    "E9wSefkHqY4", "5GL9JoH4Sws", "LatorN4P9aA", "XqZsoesa55w", "kXYiU_JCYtU",
-    "uSD4vsh1zDA", "2vjPBrBU-TM", "pRpeEdMmmQ0", "PVjiKRfKpPI", "bKDdT_nyP54",
-    "8UVNT4wvIGY", "Sagg08DrO5U", "uelHwf8o7_U", "5NV6Rdv1a3I", "ZZ5LpwO-An4",
-    "wZZ7oFKsKzY", "G1IbRujko-A", "9bZkp7q19f0", "9Deg7VrpHbM", "CevxZvSJLk8",
-    "0KSOMA3QBU0", "OPf0YbXqDm0", "hY7m5jjJ9mM", "uC0d_hB04gc", "ZyhrYis509A",
-    "kJQP7kiw5Fk", "sOnqjkJTMaA", "D1PvIWdJ8xo", "fLexgOxsZu0", "uelHwf8o7_U",
-    "cEV4l1SgkJo", "kXYiU_JCYtU", "d-diB65scQU", "e-ORhEE9VVg", "60ItHLz5WEA",
-    "CevxZvSJLk8", "uelHwf8o7_U", "gdZLi9oWNZg", "q0hyYWKXF0Q", "NNGp7dQDbL0",
-    "zYxkezUr8MQ", "sNPnbI1arSE", "DDWKuo3gXMQ", "Z0GFRcFm-aY", "iX-QaNzd-0Y",
-    "2vjPBrBU-TM", "pRpeEdMmmQ0", "kXYiU_JCYtU", "Sagg08DrO5U", "uelHwf8o7_U",
-    "hY7m5jjJ9mM", "QJO3ROT-A4E", "HIcSWuKMwOw", "kJQP7kiw5Fk", "JGwWNGJdvx8",
-    "OPf0YbXqDm0", "fJ9rUzIMcZQ", "RgKAFK5djSk", "ZbZSe6N_BXs", "2Vv-BfVoq4g",
-    "aJOTlE1K90k", "1G4isv_Fylg", "uelHwf8o7_U", "uelHwf8o7_U", "uelHwf8o7_U",
+  const basePool = [
+    // Core viral/pop hits
+    "dQw4w9WgXcQ","kJQP7kiw5Fk","9bZkp7q19f0","JGwWNGJdvx8","ktvTqknDobU",
+    "YQHsXMglC9A","hTWKbfoikeg","eVTXPUF4Oz4","fJ9rUzIMcZQ","RgKAFK5djSk",
+    "OPf0YbXqDm0","2Vv-BfVoq4g","dvgZkm1xWPE","SlPhMPnQ58k","09R8_2nJtjg",
+    "e-ORhEE9VVg","4fndeDfaWCg","ZbZSe6N_BXs","5NV6Rdv1a3I","sOnqjkJTMaA",
+    "MYSVMgRr6pw","HIcSWuKMwOw","QJO3ROT-A4E","kPBzTxZQG5Q","vbLJLhIuC7Y",
+    "XpqqjU7u5Yc","ScNNfyq3d_w","NF-kLy44Hls","pXRviuL6vMY","fLexgOxsZu0",
+    "hY7m5jjJ9mM","CevxZvSJLk8","0KSOMA3QBU0","60ItHLz5WEA","A9tFA2SdpTQ",
+    "tAGnKpE4NCI","iKzRIweSBLA","6Ejga4kJUts","wTcNtgA6gHs","PR_qGdlAxkY",
+    "E9wSefkHqY4","5GL9JoH4Sws","LatorN4P9aA","XqZsoesa55w","kXYiU_JCYtU",
+    "uSD4vsh1zDA","2vjPBrBU-TM","pRpeEdMmmQ0","PVjiKRfKpPI","bKDdT_nyP54",
+    "8UVNT4wvIGY","Sagg08DrO5U","uC0d_hB04gc","ZyhrYis509A","D1PvIWdJ8xo",
+    "cEV4l1SgkJo","d-diB65scQU","gdZLi9oWNZg","q0hyYWKXF0Q","NNGp7dQDbL0",
+    "zYxkezUr8MQ","sNPnbI1arSE","DDWKuo3gXMQ","Z0GFRcFm-aY","iX-QaNzd-0Y",
+    "aJOTlE1K90k","1G4isv_Fylg",
+    // Extra meme/funny/viral adds (100+)
+    "QH2-TGUlwu4","lXMskKTw3Bc","EwTZ2xpQwpA","dMH0bHeiRNg","oHg5SJYRHA0",
+    "ub82Xb1C8os","CduA0TULnow","tVj0ZTS4WF4","j5-yKhDd64s","mWRsgZuwf_8",
+    "kffacxfA7G4","B7xai5u_tnk","NyUTYwZe_l4","L_jWHffIx5E","CSvFpBOe8eY",
+    "KQ6zr6kCPj8","lvpqk-SPa-Y","F57P9C4SAW4","nSXIYzMyxpI","UceaB4D0jpo",
+    "GibiNYg-JZ0","4N3N1MlvVc4","-50NdPawLVY","RubBzkZzpUA","k85mRPqvMbE",
+    "tPEE9ZwTmy0","DLzxrzFCyOs","y6120QOlsfU","tCXGJQYZ9JA","LDU_Txk06tM",
+    "Zi_XLOBDo_Y","3tmd-ClpJxA","wJnBTPUQS5A","jofNR_WkoCE","E5ONTXHS2mM",
+    "l5-gja10qkw","rYEDA3JcQqw","V-_O7nl0Ii0","pVu5i0pql0U","0qisGSwZym4",
+    "VYOjWnS4cMY","YykjpeuMNEk","hp8VfW7ZJGM","l9PxOanFjxQ","HgzGwKwLmgM",
+    "o1tj2zJ2Wvg","M11SvDtPBhA","iEPTlhBmwRg","EgqUJOudrcM","RcbiGsDMmCM",
+    "8ybW48rKBME","q6EoRBvdVPQ","5sMKX22BHeE","afPeR6vYc5g","NUsoVlDFqZg",
+    "VBmMU_iwe6U","QK8mJJJvaes","hLQl3WQQoQ0","T2neU5u3yL0","csGllrE3mN8",
+    "L9rxxo6lV10","cQ54GDm1eL0","Jc_vh1jw8L8","FzG4uDgje3M","6_b7RDuLwcI",
+    "Ptw2wo3adEQ","iD2rhdFRehU","7QU1nvuxaMA","YqeW9_5kURI","4bhNC2mGQk8",
+    "vz9d4M2XBk8","g7f6HiQctXg","eCwG6Z6u2Yc","1y6smkh6c-0","bg1sT4ILG0w",
+    "s7L2PVdrb_8","fRh_vgS2dFE","mx86-rTclzM","PtFNsJ5-1qU","b3KUyPKbR7Q",
+    "CsHiG-43Fzg","cDUd5v9Z4Fw","OJWJE0x7T4Q","tCtb0b0Zc4U","hc1J1YrebLs",
+    "nuHfVn_cfHU","1hHMwLxN6EM","XqZsoesa55w","9bZkp7q19f0","RcbiGsDMmCM",
+    "QH2-TGUlwu4","dQw4w9WgXcQ","kXYiU_JCYtU","uC0d_hB04gc","y6120QOlsfU",
+    "M11SvDtPBhA","L_jWHffIx5E","WchseC9aKTU","CVxY9XHEV8M","hTWKbfoikeg",
   ];
+  const videoPool = Array.from(new Set(basePool));
 
   const shuffle = (arr) => {
     const a = [...arr];
