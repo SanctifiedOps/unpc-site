@@ -3,55 +3,66 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UNPC | Purposeful Presence</title>
+  <title>Unpredictable Coin | $UNPC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="unpc-logo.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="bg-accent"></div>
   <header class="site-header">
     <div class="brand">
-      <div class="brand-mark">U</div>
+      <img class="brand-logo" src="unpc-logo.png" alt="Unpredictable Coin logo">
       <div>
-        <div class="brand-name">UNPC</div>
-        <div class="brand-tagline">Purpose in practice</div>
+        <div class="brand-name">Unpredictable Coin</div>
+        <div class="brand-tagline">$UNPC on Solana</div>
       </div>
     </div>
-    <nav class="nav">
-      <a href="#about">About</a>
-      <a href="#focus">Focus</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <div class="header-right">
+      <nav class="nav nav-links">
+        <a href="#about">About</a>
+        <a href="#focus">Why $UNPC</a>
+        <a href="#contact">Community</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn ghost" type="button" data-copy-ca>Copy CA</button>
+        <a class="btn primary" href="https://jup.ag/tokens/2wUMJ3c1VMjbZ5iDUtoXbmq2qbyeCr4ALR9J3c2qpump" target="_blank" rel="noopener noreferrer">Buy now</a>
+        <a class="btn outline" href="https://x.com/i/communities/2000903775259967990" target="_blank" rel="noopener noreferrer">Join community</a>
+      </div>
+    </div>
   </header>
+  <div class="toast" id="toast">Copied</div>
 
   <main>
     <section class="hero">
       <div class="hero-content">
-        <p class="eyebrow">Modern presence for UNPC</p>
-        <h1>Share your mission with a clear, confident site.</h1>
+        <p class="eyebrow">Solana memecoin</p>
+        <h1>Unpredictable Coin — chaos you can trade.</h1>
         <p class="lede">
-          A crisp single-page layout that highlights what you do, what you value, and how to reach you.
-          Edit the copy, drop in announcements, and launch quickly.
+          $UNPC is the coin that thrives on the unexpected. No roadmap, no promises—just energy, community, and volatility.
+          Buy it, hold it, or ride the waves. Contract address is always one tap away.
         </p>
         <div class="cta-row">
-          <a class="btn primary" href="#contact">Start a conversation</a>
-          <a class="btn ghost" href="#focus">See what we do</a>
+          <a class="btn primary" href="https://jup.ag/tokens/2wUMJ3c1VMjbZ5iDUtoXbmq2qbyeCr4ALR9J3c2qpump" target="_blank" rel="noopener noreferrer">Buy on Jupiter</a>
+          <a class="btn ghost" href="https://x.com/i/communities/2000903775259967990" target="_blank" rel="noopener noreferrer">Join community</a>
+          <button class="btn outline" type="button" data-copy-ca>Copy CA</button>
         </div>
-        <div class="meta">
-          <span>Fast to load</span>
-          <span>Mobile ready</span>
-          <span>Easy to edit</span>
+        <div class="contract-chip">
+          <span>CA</span>
+          <code data-ca-text>2wUMJ3c1VMjbZ5iDUtoXbmq2qbyeCr4ALR9J3c2qpump</code>
+          <button class="chip-copy" type="button" aria-label="Copy contract address" data-copy-ca>Copy</button>
         </div>
       </div>
       <div class="hero-card">
-        <div class="status-pill">Live preview</div>
-        <h3>UNPC Snapshot</h3>
+        <div class="status-pill">Live on Solana</div>
+        <h3>$UNPC Snapshot</h3>
         <ul>
-          <li><strong>Purpose:</strong> Lead with clarity.</li>
-          <li><strong>Approach:</strong> Practical, transparent, collaborative.</li>
-          <li><strong>Impact:</strong> Building trust one story at a time.</li>
+          <li><strong>Ticker:</strong> $UNPC</li>
+          <li><strong>Chain:</strong> Solana</li>
+          <li><strong>CA:</strong> <span class="ca-inline" data-ca-text>2wUMJ3c1VMjbZ5iDUtoXbmq2qbyeCr4ALR9J3c2qpump</span></li>
+          <li><strong>Buy now:</strong> Jupiter aggregator</li>
         </ul>
       </div>
     </section>
@@ -59,82 +70,112 @@
     <section id="about" class="section">
       <div class="section-header">
         <p class="eyebrow">About</p>
-        <h2>What UNPC stands for</h2>
+        <h2>What makes it unpredictable</h2>
         <p class="section-text">
-          Use this space to share your mission, your principles, and the proof behind them.
-          Swap in metrics, milestones, or partner logos to keep this section fresh.
+          UNPC is a Solana-first meme coin that celebrates volatility and the people who love it. Nothing over-engineered—just a fast, loud, and liquid token that lives for momentum.
         </p>
       </div>
       <div class="grid">
         <article class="card">
-          <h3>Purpose-led</h3>
-          <p>Lead with a clear purpose that aligns teams and invites people into the story.</p>
+          <h3>Pure vibes</h3>
+          <p>No promises, no complex tokenomics. A coin for those who want to embrace the chaos and have fun.</p>
         </article>
         <article class="card">
-          <h3>Practical</h3>
-          <p>Operate with a bias for action, pairing thoughtful planning with timely delivery.</p>
+          <h3>On Solana speed</h3>
+          <p>Lightning-fast swaps and low fees mean the momentum never slows down.</p>
         </article>
         <article class="card">
-          <h3>Credible</h3>
-          <p>Build trust through transparent communication and measurable outcomes.</p>
+          <h3>Community-first</h3>
+          <p>Built around the ones who trade, meme, and make noise together.</p>
         </article>
       </div>
     </section>
 
     <section id="focus" class="section muted">
       <div class="section-header">
-        <p class="eyebrow">Focus</p>
-        <h2>Highlights you can feature</h2>
-        <p class="section-text">Swap these cards for your own initiatives, programs, or news.</p>
+        <p class="eyebrow">Why $UNPC</p>
+        <h2>Highlights to fuel the unpredictability</h2>
+        <p class="section-text">Share these with friends, drop them in chats, and keep the hype rolling.</p>
       </div>
       <div class="grid">
         <article class="card outline">
           <div class="badge">01</div>
-          <h3>Flagship initiative</h3>
-          <p>Summarize your leading project and link to additional resources or a press kit.</p>
+          <h3>Contract clarity</h3>
+          <p><span data-ca-text>2wUMJ3c1VMjbZ5iDUtoXbmq2qbyeCr4ALR9J3c2qpump</span> — tap copy and drop it wherever you trade.</p>
         </article>
         <article class="card outline">
           <div class="badge">02</div>
-          <h3>Community</h3>
-          <p>Highlight how you serve your community and the partnerships that make it possible.</p>
+          <h3>Liquid access</h3>
+          <p>Jupiter integration makes swapping in and out effortless. No hoops, just trades.</p>
         </article>
         <article class="card outline">
           <div class="badge">03</div>
-          <h3>Impact</h3>
-          <p>Share recent wins, numbers that matter, or quotes from the people you support.</p>
+          <h3>Noise-ready</h3>
+          <p>Join the community, share memes, call the plays, and keep the timeline unpredictable.</p>
         </article>
       </div>
     </section>
 
     <section id="contact" class="section">
       <div class="section-header">
-        <p class="eyebrow">Get in touch</p>
-        <h2>Ready to connect?</h2>
+        <p class="eyebrow">Community</p>
+        <h2>Get in, get loud</h2>
         <p class="section-text">
-          Add your preferred contact email, form, or scheduling link so visitors can reach you quickly.
+          Hop into the X community to catch alpha, memes, and whatever the market throws next.
         </p>
       </div>
       <div class="contact-panel">
         <div>
-          <h3>Direct contact</h3>
-          <p>Email: <a href="mailto:info@unpc.example">info@unpc.example</a></p>
-          <p>Phone: <a href="tel:+10000000000">+1 (000) 000-0000</a></p>
+          <h3>Stay connected</h3>
+          <p>Token: <strong>$UNPC</strong></p>
+          <p>CA: <code data-ca-text>2wUMJ3c1VMjbZ5iDUtoXbmq2qbyeCr4ALR9J3c2qpump</code></p>
         </div>
         <div class="cta-row">
-          <a class="btn primary" href="mailto:info@unpc.example">Email us</a>
-          <a class="btn ghost" href="#about">See our story</a>
+          <a class="btn primary" href="https://x.com/i/communities/2000903775259967990" target="_blank" rel="noopener noreferrer">Join on X</a>
+          <button class="btn ghost" type="button" data-copy-ca>Copy CA</button>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div>UNPC — purposeful presence online.</div>
+    <div>$UNPC — Unpredictable Coin on Solana.</div>
     <div class="footer-links">
       <a href="#about">About</a>
-      <a href="#focus">Focus</a>
-      <a href="#contact">Contact</a>
+      <a href="#focus">Why</a>
+      <a href="#contact">Community</a>
     </div>
   </footer>
+  <script>
+    (function () {
+      const CONTRACT = "2wUMJ3c1VMjbZ5iDUtoXbmq2qbyeCr4ALR9J3c2qpump";
+      const toast = document.getElementById("toast");
+      const showToast = (message) => {
+        toast.textContent = message;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 1400);
+      };
+      const copyCA = async () => {
+        try {
+          await navigator.clipboard.writeText(CONTRACT);
+          showToast("Copied");
+        } catch (err) {
+          const fallback = document.createElement("textarea");
+          fallback.value = CONTRACT;
+          document.body.appendChild(fallback);
+          fallback.select();
+          document.execCommand("copy");
+          document.body.removeChild(fallback);
+          showToast("Copied");
+        }
+      };
+      document.querySelectorAll("[data-copy-ca]").forEach((button) => {
+        button.addEventListener("click", copyCA);
+      });
+      document.querySelectorAll("[data-ca-text]").forEach((node) => {
+        node.textContent = CONTRACT;
+      });
+    })();
+  </script>
 </body>
 </html>
