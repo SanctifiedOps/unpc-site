@@ -224,6 +224,21 @@ main {
   box-shadow: 0 12px 36px rgba(4, 104, 255, 0.4);
 }
 
+.nav-actions .btn {
+  background: linear-gradient(135deg, #ffffff, #e8f1ff);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  box-shadow: 0 8px 20px rgba(2, 108, 255, 0.18);
+  height: 44px;
+  min-height: 44px;
+  min-width: 140px;
+  padding: 0 18px;
+}
+
+.nav-actions .btn:hover {
+  box-shadow: 0 10px 26px rgba(2, 108, 255, 0.22);
+}
+
 .meta {
   display: flex;
   gap: 10px;
