@@ -132,6 +132,7 @@ main {
 
 .hero-content {
   max-width: 720px;
+  position: relative;
 }
 
 .hero-content h1 {
@@ -159,6 +160,41 @@ main {
   gap: 12px;
   margin: 18px 0;
   justify-content: center;
+}
+
+.hero-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.hero-logo img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 16px;
+  animation: float-pulse 4.5s infinite ease-in-out;
+}
+
+@keyframes float-pulse {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  20% {
+    transform: translate(6px, -6px) rotate(-2deg) scale(1.03);
+  }
+  40% {
+    transform: translate(-5px, 4px) rotate(3deg) scale(0.98);
+  }
+  60% {
+    transform: translate(8px, 6px) rotate(-1deg) scale(1.04);
+  }
+  80% {
+    transform: translate(-6px, -5px) rotate(2deg) scale(0.99);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
 }
 
 .btn {
