@@ -175,31 +175,14 @@ main {
   transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
   cursor: pointer;
   text-decoration: none;
-}
-
-.btn.primary {
-  background: linear-gradient(135deg, var(--accent), var(--accent));
   color: #fff;
-  box-shadow: var(--shadow);
+  background: linear-gradient(135deg, #0468ff, #0057d9);
+  box-shadow: 0 10px 30px rgba(4, 104, 255, 0.35);
 }
 
-.btn.primary:hover {
+.btn:hover {
   transform: translateY(-1px);
-}
-
-.btn.ghost {
-  border-color: var(--border);
-  background: #fff;
-}
-
-.btn.outline {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: rgba(2, 108, 255, 0.08);
-}
-
-.btn.outline:hover {
-  background: rgba(2, 108, 255, 0.14);
+  box-shadow: 0 12px 36px rgba(4, 104, 255, 0.4);
 }
 
 .meta {
