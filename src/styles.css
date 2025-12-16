@@ -539,10 +539,6 @@ main {
   font-weight: 700;
 }
 
-.footer-links a {
-  color: var(--accent);
-}
-
 .footer-bottom {
   margin-top: 12px;
   display: grid;
