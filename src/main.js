@@ -55,58 +55,88 @@ const initSurprise = () => {
   const displayEl = document.getElementById("surprise-display");
   if (!btn || !linkEl || !displayEl) return;
 
-  const pool = [
-    { id: "dQw4w9WgXcQ" },
-    { id: "kJQP7kiw5Fk" },
-    { id: "9bZkp7q19f0" },
-    { id: "JGwWNGJdvx8" },
-    { id: "ktvTqknDobU" },
-    { id: "YQHsXMglC9A" },
-    { id: "hTWKbfoikeg" },
-    { id: "eVTXPUF4Oz4" },
-    { id: "XqZsoesa55w" },
-    { id: "fJ9rUzIMcZQ" },
-    { id: "RgKAFK5djSk" },
-    { id: "OPf0YbXqDm0" },
-    { id: "60ItHLz5WEA" },
-    { id: "2Vv-BfVoq4g" },
-    { id: "dvgZkm1xWPE" },
-    { id: "SlPhMPnQ58k" },
-    { id: "09R8_2nJtjg" },
-    { id: "e-ORhEE9VVg" },
-    { id: "Sagg08DrO5U" },
-    { id: "uelHwf8o7_U" },
-    { id: "4fndeDfaWCg" },
-    { id: "ZbZSe6N_BXs" },
-    { id: "5NV6Rdv1a3I" },
-    { id: "sOnqjkJTMaA" },
-    { id: "MYSVMgRr6pw" },
-    { id: "HIcSWuKMwOw" },
-    { id: "48rz8udZBmQ" },
-    { id: "QJO3ROT-A4E" },
-    { id: "kPBzTxZQG5Q" },
-    { id: "uelHwf8o7_U" },
-    { id: "vbLJLhIuC7Y" },
-    { id: "XpqqjU7u5Yc" },
-    { id: "ScNNfyq3d_w" },
-    { id: "NF-kLy44Hls" },
-    { id: "pXRviuL6vMY" },
-    { id: "iP6XpLQM2Cs" },
-    { id: "fLexgOxsZu0" },
-    { id: "hY7m5jjJ9mM" },
-    { id: "9Deg7VrpHbM" },
-    { id: "CevxZvSJLk8" },
-    { id: "0KSOMA3QBU0" },
-    { id: "uelHwf8o7_U" },
-    { id: "uelHwf8o7_U" },
+  const videoPool = [
+    // High-availability, high-engagement YouTube IDs (global hits, memes, classics)
+    "dQw4w9WgXcQ",
+    "kJQP7kiw5Fk",
+    "9bZkp7q19f0",
+    "JGwWNGJdvx8",
+    "ktvTqknDobU",
+    "YQHsXMglC9A",
+    "hTWKbfoikeg",
+    "eVTXPUF4Oz4",
+    "fJ9rUzIMcZQ",
+    "RgKAFK5djSk",
+    "OPf0YbXqDm0",
+    "2Vv-BfVoq4g",
+    "dvgZkm1xWPE",
+    "SlPhMPnQ58k",
+    "09R8_2nJtjg",
+    "e-ORhEE9VVg",
+    "4fndeDfaWCg",
+    "ZbZSe6N_BXs",
+    "5NV6Rdv1a3I",
+    "sOnqjkJTMaA",
+    "MYSVMgRr6pw",
+    "HIcSWuKMwOw",
+    "QJO3ROT-A4E",
+    "kPBzTxZQG5Q",
+    "vbLJLhIuC7Y",
+    "XpqqjU7u5Yc",
+    "ScNNfyq3d_w",
+    "NF-kLy44Hls",
+    "pXRviuL6vMY",
+    "fLexgOxsZu0",
+    "hY7m5jjJ9mM",
+    "CevxZvSJLk8",
+    "0KSOMA3QBU0",
+    "60ItHLz5WEA",
+    "A9tFA2SdpTQ",
+    "tAGnKpE4NCI",
+    "iKzRIweSBLA",
+    "6Ejga4kJUts",
+    "wTcNtgA6gHs",
+    "PR_qGdlAxkY",
+    "E9wSefkHqY4",
+    "5GL9JoH4Sws",
+    "LatorN4P9aA",
+    "uelHwf8o7_U",
+    "XqZsoesa55w",
+    "kXYiU_JCYtU",
+    "uSD4vsh1zDA",
+    "2vjPBrBU-TM",
+    "pRpeEdMmmQ0",
+    "PVjiKRfKpPI",
+    "uelHwf8o7_U",
+    "bKDdT_nyP54",
+    "8UVNT4wvIGY",
+    "uelHwf8o7_U",
   ];
 
+  const shuffle = (arr) => {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+
+  let queue = shuffle(videoPool);
+
+  const nextVideo = () => {
+    if (queue.length === 0) {
+      queue = shuffle(videoPool);
+    }
+    return queue.pop();
+  };
+
   const roll = () => {
-    const pick = pool[Math.floor(Math.random() * pool.length)];
-    linkEl.href = `https://www.youtube.com/watch?v=${pick.id}`;
+    const videoId = nextVideo();
+    linkEl.href = `https://www.youtube.com/watch?v=${videoId}`;
     displayEl.innerHTML = "";
     const iframe = document.createElement("iframe");
-    iframe.src = `https://www.youtube.com/embed/${pick.id}`;
+    iframe.src = `https://www.youtube.com/embed/${videoId}`;
     iframe.allow =
       "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
     iframe.allowFullscreen = true;
