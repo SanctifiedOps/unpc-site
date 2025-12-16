@@ -141,6 +141,15 @@ main {
   margin: 10px 0;
 }
 
+.hero-chaos {
+  display: inline-block;
+}
+
+.hero-chaos span {
+  display: inline-block;
+  transition: transform 220ms ease, color 220ms ease, font-size 220ms ease;
+}
+
 .eyebrow {
   text-transform: uppercase;
   letter-spacing: 1px;

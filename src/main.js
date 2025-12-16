@@ -36,3 +36,54 @@ document.querySelectorAll("[data-ca-text]").forEach((node) => {
   node.textContent = CONTRACT_DISPLAY;
   node.setAttribute("title", CONTRACT);
 });
+
+const initChaosTitle = () => {
+  const title = document.querySelector(".hero-title");
+  if (!title) return;
+  const baseText = (title.textContent || "Unpredictable Coin").trim();
+  title.setAttribute("aria-label", baseText);
+  if (!title.dataset.morphed) {
+    const frag = document.createDocumentFragment();
+    baseText.split("").forEach((char) => {
+      const span = document.createElement("span");
+      span.dataset.base = char;
+      span.textContent = char === " " ? "\u00a0" : char;
+      frag.appendChild(span);
+    });
+    title.textContent = "";
+    title.appendChild(frag);
+    title.dataset.morphed = "true";
+  }
+
+  const spans = Array.from(title.querySelectorAll("span"));
+  const colors = ["#026cff", "#0f172a", "#1e3a8a", "#2563eb"];
+
+  const jitter = () => {
+    spans.forEach((span) => {
+      const base = span.dataset.base || " ";
+      if (base === " ") {
+        span.textContent = "\u00a0";
+        span.style.fontSize = "1em";
+        span.style.transform = "translate(0, 0) rotate(0deg)";
+        span.style.color = "#0f172a";
+        span.style.fontWeight = "700";
+        return;
+      }
+      const char = Math.random() > 0.5 ? base.toUpperCase() : base.toLowerCase();
+      span.textContent = char;
+      const size = (0.85 + Math.random() * 0.7).toFixed(2);
+      const tx = (Math.random() * 4 - 2).toFixed(1);
+      const ty = (Math.random() * 4 - 2).toFixed(1);
+      const rot = (Math.random() * 8 - 4).toFixed(1);
+      span.style.fontSize = `${size}em`;
+      span.style.color = colors[Math.floor(Math.random() * colors.length)];
+      span.style.fontWeight = Math.random() > 0.5 ? "800" : "700";
+      span.style.transform = `translate(${tx}px, ${ty}px) rotate(${rot}deg)`;
+    });
+  };
+
+  jitter();
+  setInterval(jitter, 1200);
+};
+
+initChaosTitle();
