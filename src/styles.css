@@ -525,7 +525,7 @@ main {
   margin-top: 40px;
   padding-top: 20px;
   border-top: 1px solid rgba(2, 108, 255, 0.3);
-  color: #e8efff;
+  color: var(--text);
   text-align: center;
 }
 
@@ -553,7 +553,7 @@ main {
 .footer-small {
   margin: 0;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--muted);
   max-width: 900px;
 }
 
