@@ -368,6 +368,138 @@ main {
   font-weight: 700;
 }
 
+.steps-shell {
+  background: linear-gradient(180deg, rgba(15, 118, 110, 0.05), rgba(249, 115, 22, 0.04));
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.08);
+}
+
+.center {
+  text-align: center;
+}
+
+.center-text {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.pill {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.14);
+  color: var(--accent);
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.ghost-pill {
+  background: rgba(15, 23, 42, 0.08);
+  color: var(--text);
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.step-card {
+  background: linear-gradient(145deg, #0f172a 0%, #12263a 50%, #0f172a 100%);
+  color: #e2e8f0;
+  border-radius: 18px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.24);
+}
+
+.step-card h3 {
+  margin: 6px 0 8px;
+  color: #fff;
+}
+
+.step-card p {
+  color: #cbd5e1;
+}
+
+.step-label {
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: #7dd3fc;
+  text-transform: uppercase;
+  font-size: 11px;
+  margin: 0 0 6px;
+}
+
+.step-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(15, 118, 110, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.step-chip code {
+  color: #fff;
+  font-family: "Manrope", monospace;
+  background: rgba(15, 23, 42, 0.4);
+  padding: 6px 8px;
+  border-radius: 10px;
+  word-break: break-all;
+}
+
+.links-stack {
+  margin-top: 32px;
+}
+
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.link-card {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 16px 48px rgba(15, 23, 42, 0.18);
+  text-align: left;
+  cursor: pointer;
+  display: block;
+}
+
+.link-card.as-button {
+  width: 100%;
+  text-align: left;
+}
+
+.link-card:hover {
+  border-color: rgba(14, 165, 233, 0.4);
+}
+
+.link-title {
+  font-weight: 800;
+  color: #fff;
+}
+
+.link-meta {
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
 .toast {
   position: fixed;
   top: 16px;
@@ -432,5 +564,13 @@ main {
   .contact-panel {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .steps-shell {
+    padding: 20px;
+  }
+
+  .link-card {
+    width: 100%;
   }
 }
