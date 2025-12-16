@@ -51,73 +51,59 @@ initMenuToggle();
 
 const initSurprise = () => {
   const btn = document.querySelector("[data-randomize]");
-  const sourceEl = document.getElementById("surprise-source");
-  const titleEl = document.getElementById("surprise-title");
-  const detailEl = document.getElementById("surprise-detail");
   const linkEl = document.getElementById("surprise-link");
   const displayEl = document.getElementById("surprise-display");
-  if (!btn || !sourceEl || !titleEl || !detailEl || !linkEl || !displayEl) return;
+  if (!btn || !linkEl || !displayEl) return;
 
   const pool = [
-    {
-      title: "Unexpected classic meme",
-      detail: "A timeless clip to remind you the internet is chaotic.",
-      id: "dQw4w9WgXcQ",
-    },
-    {
-      title: "Deep dive doc",
-      detail: "A doc-style watch to make you forget charts for a bit.",
-      id: "N9x7lQ2O6gk",
-    },
-    {
-      title: "Wild vlogger energy",
-      detail: "A day-in-the-life detour for pure unpredictability.",
-      id: "oHg5SJYRHA0",
-    },
-    {
-      title: "Coding chaos",
-      detail: "A how-to that might derail into something unexpected.",
-      id: "tkLBbJc7SSE",
-    },
-    {
-      title: "Speedrun madness",
-      detail: "Watch someone break a game in ways you didn’t think possible.",
-      id: "dqB9zp5WAnY",
-    },
-    {
-      title: "Live music detour",
-      detail: "A musical break because markets need vibes.",
-      id: "ktvTqknDobU",
-    },
-    {
-      title: "Retro meme rewind",
-      detail: "An old-school internet gem. Pure nostalgia.",
-      id: "9bZkp7q19f0",
-    },
-    {
-      title: "Documentary bite",
-      detail: "A short-form doc clip that goes somewhere unexpected.",
-      id: "LJ2iH57Fs3M",
-    },
-    {
-      title: "Feel-good chaos",
-      detail: "A wholesome rollercoaster you didn’t ask for.",
-      id: "kXYiU_JCYtU",
-    },
-    {
-      title: "Random how-to",
-      detail: "Because learning something random is on-brand.",
-      id: "C0DPdy98e4c",
-    },
+    { id: "dQw4w9WgXcQ" },
+    { id: "kJQP7kiw5Fk" },
+    { id: "9bZkp7q19f0" },
+    { id: "JGwWNGJdvx8" },
+    { id: "ktvTqknDobU" },
+    { id: "YQHsXMglC9A" },
+    { id: "hTWKbfoikeg" },
+    { id: "eVTXPUF4Oz4" },
+    { id: "XqZsoesa55w" },
+    { id: "fJ9rUzIMcZQ" },
+    { id: "RgKAFK5djSk" },
+    { id: "OPf0YbXqDm0" },
+    { id: "60ItHLz5WEA" },
+    { id: "2Vv-BfVoq4g" },
+    { id: "dvgZkm1xWPE" },
+    { id: "SlPhMPnQ58k" },
+    { id: "09R8_2nJtjg" },
+    { id: "e-ORhEE9VVg" },
+    { id: "Sagg08DrO5U" },
+    { id: "uelHwf8o7_U" },
+    { id: "4fndeDfaWCg" },
+    { id: "ZbZSe6N_BXs" },
+    { id: "5NV6Rdv1a3I" },
+    { id: "sOnqjkJTMaA" },
+    { id: "MYSVMgRr6pw" },
+    { id: "HIcSWuKMwOw" },
+    { id: "48rz8udZBmQ" },
+    { id: "QJO3ROT-A4E" },
+    { id: "kPBzTxZQG5Q" },
+    { id: "uelHwf8o7_U" },
+    { id: "vbLJLhIuC7Y" },
+    { id: "XpqqjU7u5Yc" },
+    { id: "ScNNfyq3d_w" },
+    { id: "NF-kLy44Hls" },
+    { id: "pXRviuL6vMY" },
+    { id: "iP6XpLQM2Cs" },
+    { id: "fLexgOxsZu0" },
+    { id: "hY7m5jjJ9mM" },
+    { id: "9Deg7VrpHbM" },
+    { id: "CevxZvSJLk8" },
+    { id: "0KSOMA3QBU0" },
+    { id: "uelHwf8o7_U" },
+    { id: "uelHwf8o7_U" },
   ];
 
   const roll = () => {
     const pick = pool[Math.floor(Math.random() * pool.length)];
-    sourceEl.textContent = "YouTube";
-    titleEl.textContent = pick.title;
-    detailEl.textContent = pick.detail;
     linkEl.href = `https://www.youtube.com/watch?v=${pick.id}`;
-    // Render embed
     displayEl.innerHTML = "";
     const iframe = document.createElement("iframe");
     iframe.src = `https://www.youtube.com/embed/${pick.id}`;
