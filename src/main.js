@@ -1,6 +1,7 @@
 import "./styles.css";
 
 const CONTRACT = "2wUMJ3c1VMjbZ5iDUtoXbmq2qbyeCr4ALR9J3c2qpump";
+const CONTRACT_DISPLAY = `${CONTRACT.slice(0, 6)}...${CONTRACT.slice(-4)}`;
 
 const toast = document.getElementById("toast");
 
@@ -32,5 +33,6 @@ document.querySelectorAll("[data-copy-ca]").forEach((button) => {
 });
 
 document.querySelectorAll("[data-ca-text]").forEach((node) => {
-  node.textContent = CONTRACT;
+  node.textContent = CONTRACT_DISPLAY;
+  node.setAttribute("title", CONTRACT);
 });

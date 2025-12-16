@@ -208,12 +208,12 @@ main {
 }
 
 .hero-card {
-  background: #0f172a;
-  color: #e2e8f0;
+  background: #0f766e;
+  color: #e8fffa;
   border-radius: 18px;
   padding: 22px;
   box-shadow: var(--shadow);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .hero-card h3 {
@@ -410,27 +410,27 @@ main {
 }
 
 .step-card {
-  background: linear-gradient(145deg, #0f172a 0%, #12263a 50%, #0f172a 100%);
-  color: #e2e8f0;
+  background: linear-gradient(145deg, #0f766e 0%, #0e6a63 50%, #0f766e 100%);
+  color: #e8fffa;
   border-radius: 18px;
   padding: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 50px rgba(15, 118, 110, 0.28);
 }
 
 .step-card h3 {
   margin: 6px 0 8px;
-  color: #fff;
+  color: #f8fffd;
 }
 
 .step-card p {
-  color: #cbd5e1;
+  color: #d7f3ef;
 }
 
 .step-label {
   font-weight: 800;
   letter-spacing: 0.4px;
-  color: #7dd3fc;
+  color: #a7f3d0;
   text-transform: uppercase;
   font-size: 11px;
   margin: 0 0 6px;
@@ -442,17 +442,17 @@ main {
   gap: 10px;
   padding: 10px 12px;
   border-radius: 14px;
-  background: rgba(15, 118, 110, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #e2e8f0;
+  background: rgba(15, 118, 110, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e8fffa;
   margin-top: 10px;
   flex-wrap: wrap;
 }
 
 .step-chip code {
-  color: #fff;
+  color: #f8fffd;
   font-family: "Manrope", monospace;
-  background: rgba(15, 23, 42, 0.4);
+  background: rgba(0, 0, 0, 0.18);
   padding: 6px 8px;
   border-radius: 10px;
   word-break: break-all;
@@ -470,12 +470,12 @@ main {
 }
 
 .link-card {
-  background: #0f172a;
-  color: #e2e8f0;
+  background: #0f766e;
+  color: #e8fffa;
   border-radius: 14px;
   padding: 14px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 16px 48px rgba(15, 23, 42, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 48px rgba(15, 118, 110, 0.24);
   text-align: left;
   cursor: pointer;
   display: block;
@@ -487,16 +487,16 @@ main {
 }
 
 .link-card:hover {
-  border-color: rgba(14, 165, 233, 0.4);
+  border-color: rgba(255, 255, 255, 0.26);
 }
 
 .link-title {
   font-weight: 800;
-  color: #fff;
+  color: #f8fffd;
 }
 
 .link-meta {
-  color: #cbd5e1;
+  color: #d7f3ef;
   font-size: 14px;
 }
 
@@ -504,8 +504,8 @@ main {
   position: fixed;
   top: 16px;
   right: 16px;
-  background: #0f172a;
-  color: #fff;
+  background: #0f766e;
+  color: #f8fffd;
   padding: 10px 14px;
   border-radius: 10px;
   box-shadow: 0 12px 40px rgba(15, 23, 42, 0.14);
