@@ -130,6 +130,10 @@ main {
   text-align: center;
 }
 
+.hero-content {
+  max-width: 720px;
+}
+
 .hero-content h1 {
   font-size: clamp(32px, 5vw, 44px);
   line-height: 1.1;
@@ -161,8 +165,9 @@ main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 18px;
-  min-width: 130px;
+  padding: 14px 20px;
+  min-width: 170px;
+  min-height: 48px;
   border-radius: 12px;
   font-weight: 700;
   border: 1px solid transparent;
