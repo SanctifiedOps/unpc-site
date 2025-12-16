@@ -37,6 +37,18 @@ document.querySelectorAll("[data-ca-text]").forEach((node) => {
   node.setAttribute("title", CONTRACT);
 });
 
+const initMenuToggle = () => {
+  const toggle = document.querySelector(".menu-toggle");
+  const navActions = document.getElementById("nav-actions");
+  if (!toggle || !navActions) return;
+  toggle.addEventListener("click", () => {
+    const isOpen = navActions.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+  });
+};
+
+initMenuToggle();
+
 const initChaosTitle = () => {
   const title = document.querySelector(".hero-title");
   if (!title) return;
