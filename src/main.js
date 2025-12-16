@@ -55,7 +55,8 @@ const initSurprise = () => {
   const titleEl = document.getElementById("surprise-title");
   const detailEl = document.getElementById("surprise-detail");
   const linkEl = document.getElementById("surprise-link");
-  if (!btn || !sourceEl || !titleEl || !detailEl || !linkEl) return;
+  const displayEl = document.getElementById("surprise-display");
+  if (!btn || !sourceEl || !titleEl || !detailEl || !linkEl || !displayEl) return;
 
   const pool = [
     {
@@ -63,36 +64,45 @@ const initSurprise = () => {
       title: "Doge",
       detail: "Much unpredictable. Very wow. Such chaos.",
       link: "https://knowyourmeme.com/memes/doge",
+      type: "image",
+      embed: "https://i.imgur.com/1ZQZ1ZC.jpeg",
     },
     {
       source: "KnowYourMeme",
       title: "Pepe the Frog",
       detail: "Meme OG energy to guide (or doom) your calls.",
       link: "https://knowyourmeme.com/memes/pepe-the-frog",
+      type: "image",
+      embed: "https://i.imgur.com/z4d4kWk.png",
     },
     {
       source: "Polymarket",
       title: "Wildcard prediction",
       detail: "Browse the latest bets people are making on the unexpected.",
       link: "https://polymarket.com",
+      type: "text",
     },
     {
       source: "YouTube",
       title: "Random hype clip",
       detail: "A classic rickroll—because predicting anything is a joke anyway.",
       link: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      type: "youtube",
+      embed: "dQw4w9WgXcQ",
     },
     {
       source: "Random browse",
       title: "Wikipedia: List of implosions",
       detail: "A reminder that not everything goes up and to the right.",
       link: "https://en.wikipedia.org/wiki/Category:Implosions",
+      type: "text",
     },
     {
       source: "Random browse",
       title: "Useless Web",
       detail: "Click into the void and see where it sends you.",
       link: "https://theuselessweb.com/",
+      type: "text",
     },
   ];
 
@@ -102,6 +112,26 @@ const initSurprise = () => {
     titleEl.textContent = pick.title;
     detailEl.textContent = pick.detail;
     linkEl.href = pick.link;
+    // Render preview
+    displayEl.innerHTML = "";
+    if (pick.type === "image" && pick.embed) {
+      const img = document.createElement("img");
+      img.src = pick.embed;
+      img.alt = pick.title;
+      displayEl.appendChild(img);
+    } else if (pick.type === "youtube" && pick.embed) {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube.com/embed/${pick.embed}`;
+      iframe.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      displayEl.appendChild(iframe);
+    } else {
+      const text = document.createElement("div");
+      text.textContent = "Open to see what unpredictability looks like.";
+      text.style.color = "#4b5563";
+      displayEl.appendChild(text);
+    }
   };
 
   btn.addEventListener("click", roll);
