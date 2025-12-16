@@ -60,78 +60,71 @@ const initSurprise = () => {
 
   const pool = [
     {
-      source: "KnowYourMeme",
-      title: "Doge",
-      detail: "Much unpredictable. Very wow. Such chaos.",
-      link: "https://knowyourmeme.com/memes/doge",
-      type: "image",
-      embed: "https://i.imgur.com/1ZQZ1ZC.jpeg",
+      title: "Unexpected classic meme",
+      detail: "A timeless clip to remind you the internet is chaotic.",
+      id: "dQw4w9WgXcQ",
     },
     {
-      source: "KnowYourMeme",
-      title: "Pepe the Frog",
-      detail: "Meme OG energy to guide (or doom) your calls.",
-      link: "https://knowyourmeme.com/memes/pepe-the-frog",
-      type: "image",
-      embed: "https://i.imgur.com/z4d4kWk.png",
+      title: "Deep dive doc",
+      detail: "A doc-style watch to make you forget charts for a bit.",
+      id: "N9x7lQ2O6gk",
     },
     {
-      source: "Polymarket",
-      title: "Wildcard prediction",
-      detail: "Browse the latest bets people are making on the unexpected.",
-      link: "https://polymarket.com",
-      type: "text",
+      title: "Wild vlogger energy",
+      detail: "A day-in-the-life detour for pure unpredictability.",
+      id: "oHg5SJYRHA0",
     },
     {
-      source: "YouTube",
-      title: "Random hype clip",
-      detail: "A classic rickroll—because predicting anything is a joke anyway.",
-      link: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-      type: "youtube",
-      embed: "dQw4w9WgXcQ",
+      title: "Coding chaos",
+      detail: "A how-to that might derail into something unexpected.",
+      id: "tkLBbJc7SSE",
     },
     {
-      source: "Random browse",
-      title: "Wikipedia: List of implosions",
-      detail: "A reminder that not everything goes up and to the right.",
-      link: "https://en.wikipedia.org/wiki/Category:Implosions",
-      type: "text",
+      title: "Speedrun madness",
+      detail: "Watch someone break a game in ways you didn’t think possible.",
+      id: "dqB9zp5WAnY",
     },
     {
-      source: "Random browse",
-      title: "Useless Web",
-      detail: "Click into the void and see where it sends you.",
-      link: "https://theuselessweb.com/",
-      type: "text",
+      title: "Live music detour",
+      detail: "A musical break because markets need vibes.",
+      id: "ktvTqknDobU",
+    },
+    {
+      title: "Retro meme rewind",
+      detail: "An old-school internet gem. Pure nostalgia.",
+      id: "9bZkp7q19f0",
+    },
+    {
+      title: "Documentary bite",
+      detail: "A short-form doc clip that goes somewhere unexpected.",
+      id: "LJ2iH57Fs3M",
+    },
+    {
+      title: "Feel-good chaos",
+      detail: "A wholesome rollercoaster you didn’t ask for.",
+      id: "kXYiU_JCYtU",
+    },
+    {
+      title: "Random how-to",
+      detail: "Because learning something random is on-brand.",
+      id: "C0DPdy98e4c",
     },
   ];
 
   const roll = () => {
     const pick = pool[Math.floor(Math.random() * pool.length)];
-    sourceEl.textContent = pick.source;
+    sourceEl.textContent = "YouTube";
     titleEl.textContent = pick.title;
     detailEl.textContent = pick.detail;
-    linkEl.href = pick.link;
-    // Render preview
+    linkEl.href = `https://www.youtube.com/watch?v=${pick.id}`;
+    // Render embed
     displayEl.innerHTML = "";
-    if (pick.type === "image" && pick.embed) {
-      const img = document.createElement("img");
-      img.src = pick.embed;
-      img.alt = pick.title;
-      displayEl.appendChild(img);
-    } else if (pick.type === "youtube" && pick.embed) {
-      const iframe = document.createElement("iframe");
-      iframe.src = `https://www.youtube.com/embed/${pick.embed}`;
-      iframe.allow =
-        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-      iframe.allowFullscreen = true;
-      displayEl.appendChild(iframe);
-    } else {
-      const text = document.createElement("div");
-      text.textContent = "Open to see what unpredictability looks like.";
-      text.style.color = "#4b5563";
-      displayEl.appendChild(text);
-    }
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube.com/embed/${pick.id}`;
+    iframe.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    iframe.allowFullscreen = true;
+    displayEl.appendChild(iframe);
   };
 
   btn.addEventListener("click", roll);
