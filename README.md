@@ -1,22 +1,29 @@
 # Unpredictable Coin ($UNPC)
 
-Static landing page for the Solana memecoin Unpredictable Coin. Includes quick CTAs to copy the contract address, buy on Jupiter, and join the X community. No build tooling required.
+Static landing page for the Solana memecoin Unpredictable Coin, built with Vite. Includes quick CTAs to copy the contract address, buy on Jupiter, and join the X community.
 
 ## Quick start
 
-Open `index.html` in your browser, or serve the folder locally:
-
 ```sh
-python -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then visit `http://localhost:8000`.
+Then open the printed local URL (default `http://localhost:5173`).
+
+## Build / preview
+
+```sh
+npm run build
+npm run preview
+```
 
 ## Structure
 
-- `index.html` — landing page with copy CTA, buy/join links, and contract display.
-- `styles.css` — styling, color tokens, and responsive tweaks.
-- `unpc-logo.png` — logo used for the navbar and favicon.
+- `index.html` — landing page markup.
+- `src/main.js` — binds copy-to-clipboard and imports styles.
+- `src/styles.css` — styling, color tokens, and responsive tweaks.
+- `public/unpc-logo.png` — navbar logo and favicon (served as `/unpc-logo.png`).
 
 ## Contract + links
 
@@ -27,7 +34,7 @@ Then visit `http://localhost:8000`.
 
 ## Git
 
-The repo is initialized with a `main` branch and remote set to `https://github.com/SanctifiedOps/unpc-site.git`. After editing:
+Remote is set to `https://github.com/SanctifiedOps/unpc-site.git`.
 
 ```sh
 git add .

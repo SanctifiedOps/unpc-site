@@ -1,4 +1,5 @@
 # OS
+# OS
 .DS_Store
 
 # Logs
@@ -6,3 +7,8 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+
+# Build
+node_modules
+dist
+.vite
