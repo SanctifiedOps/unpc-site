@@ -49,6 +49,67 @@ const initMenuToggle = () => {
 
 initMenuToggle();
 
+const initSurprise = () => {
+  const btn = document.querySelector("[data-randomize]");
+  const sourceEl = document.getElementById("surprise-source");
+  const titleEl = document.getElementById("surprise-title");
+  const detailEl = document.getElementById("surprise-detail");
+  const linkEl = document.getElementById("surprise-link");
+  if (!btn || !sourceEl || !titleEl || !detailEl || !linkEl) return;
+
+  const pool = [
+    {
+      source: "KnowYourMeme",
+      title: "Doge",
+      detail: "Much unpredictable. Very wow. Such chaos.",
+      link: "https://knowyourmeme.com/memes/doge",
+    },
+    {
+      source: "KnowYourMeme",
+      title: "Pepe the Frog",
+      detail: "Meme OG energy to guide (or doom) your calls.",
+      link: "https://knowyourmeme.com/memes/pepe-the-frog",
+    },
+    {
+      source: "Polymarket",
+      title: "Wildcard prediction",
+      detail: "Browse the latest bets people are making on the unexpected.",
+      link: "https://polymarket.com",
+    },
+    {
+      source: "YouTube",
+      title: "Random hype clip",
+      detail: "A classic rickroll—because predicting anything is a joke anyway.",
+      link: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    },
+    {
+      source: "Random browse",
+      title: "Wikipedia: List of implosions",
+      detail: "A reminder that not everything goes up and to the right.",
+      link: "https://en.wikipedia.org/wiki/Category:Implosions",
+    },
+    {
+      source: "Random browse",
+      title: "Useless Web",
+      detail: "Click into the void and see where it sends you.",
+      link: "https://theuselessweb.com/",
+    },
+  ];
+
+  const roll = () => {
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    sourceEl.textContent = pick.source;
+    titleEl.textContent = pick.title;
+    detailEl.textContent = pick.detail;
+    linkEl.href = pick.link;
+  };
+
+  btn.addEventListener("click", roll);
+  roll();
+};
+
+initSurprise();
+
 const initChaosTitle = () => {
   const title = document.querySelector(".hero-title");
   if (!title) return;

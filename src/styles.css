@@ -592,6 +592,53 @@ main {
   font-size: 14px;
 }
 
+.surprise {
+  background: linear-gradient(180deg, rgba(2, 108, 255, 0.04), rgba(2, 108, 255, 0.02));
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 24px 80px rgba(2, 108, 255, 0.08);
+}
+
+.surprise-card {
+  margin: 18px auto;
+  max-width: 720px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08);
+}
+
+.surprise-source {
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-weight: 800;
+  font-size: 11px;
+  color: var(--accent);
+  margin: 0 0 6px;
+}
+
+.surprise-title {
+  margin: 6px 0;
+  color: var(--text);
+}
+
+.surprise-detail {
+  margin: 6px 0 12px;
+  color: var(--muted);
+}
+
+.surprise-link {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+  background: linear-gradient(135deg, rgba(2, 108, 255, 0.08), rgba(2, 108, 255, 0.02));
+}
+
 .toast {
   position: fixed;
   top: 16px;
